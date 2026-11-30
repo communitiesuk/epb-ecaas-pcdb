@@ -67,7 +67,7 @@ pub(crate) enum Technology {
     HeatPump {
         source_type: HeatPumpSourceType,
         sink_type: HeatPumpSinkType,
-        #[serde(rename = "backupCtrlType")]
+        #[serde(rename = "backupCtrlType", default)]
         backup_control_type: HeatPumpBackupControlType,
         #[serde(deserialize_with = "deserialize_numeric_bool_or_bool")]
         modulating_control: bool,
@@ -317,8 +317,9 @@ pub(crate) enum HeatPumpSinkType {
     Air,
 }
 
-#[derive(Copy, Clone, Debug, Deserialize_enum_str, PartialEq, Serialize_enum_str)]
+#[derive(Copy, Clone, Debug, Default, Deserialize_enum_str, PartialEq, Serialize_enum_str)]
 pub(crate) enum HeatPumpBackupControlType {
+    #[default]
     None,
     TopUp,
     Substitute,

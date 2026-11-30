@@ -340,6 +340,7 @@ mod tests {
     #[case::hp_with_backup_ctrl_type_substitute("hp_with_backup_ctrl_type_substitute")]
     #[case::hp_with_boiler("hp_with_boiler")]
     #[case::hp_exhaust_air_mixed("hp_exhaust_air_mixed")]
+    #[case::hp_exhaust_air_mixed("hp_without_backup_ctrl_type")]
     async fn test_transform_heat_pump(
         pcdb_heat_pumps: HashMap<String, Product>,
         #[case] product_reference: &str,
